@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scroll Experience</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="scroll-container">
+
+        <section class="scene">
+
+            <!-- =========================================
+                 INTRO
+            ========================================== -->
+
+            <div id="introStage" class="stage intro-stage">
+
+                <video
+                    id="introVideo"
+                    src="assets/intro.mp4"
+                    muted
+                    playsinline
+                    preload="auto">
+                </video>
+
+            </div>
+
+
+            <!-- =========================================
+                 SCROLL-CONTROLLED VIDEO
+            ========================================== -->
+
+            <div
+                id="scrollVideoStage"
+                class="stage scroll-video-stage">
+
+                <video
+                    id="scrollVideo"
+                    src="assets/scroll-video.mp4"
+                    muted
+                    playsinline
+                    preload="auto">
+                </video>
+
+            </div>
+
+
+            <!-- =========================================
+                 REEL
+            ========================================== -->
+
+            <div
+                id="reelStage"
+                class="stage reel-stage">
+
+                <div class="reel-wrapper">
+
+                    <video
+                        id="reelVideo"
+                        src="assets/reel.mp4"
+                        muted
+                        playsinline
+                        preload="auto">
+                    </video>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 DARK OVERLAY
+            ========================================== -->
+
+            <div
+                id="darkOverlay"
+                class="dark-overlay">
+            </div>
+
+
+            <!-- =========================================
+                 STORY TEXT
+            ========================================== -->
+
+            <div
+                id="storyText"
+                class="story-text">
+
+                <p class="eyebrow">
+                    OUR STORY
+                </p>
+
+                <h1>
+                    About CreativPops
+                </h1>
+
+                <p class="description">
+                    A short description about the company,
+                    team, project, or story can appear here.
+                </p>
+
+            </div>
+
+
+            <!-- =========================================
+                INTERACTIVE CIRCLES SCREEN
+            ========================================== -->
+
+            <div
+                id="interactiveStage"
+                class="interactive-stage">
+
+                <div
+                    id="circleField"
+                    class="circle-field">
+                </div>
+
+                <div class="interactive-content">
+
+                    <h3>
+                        We Make
+                    </h3>
+                    <h2>
+                        DIGITAL MAGIC
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 TEAM / SPIRAL SECTION
+            ========================================== -->
+
+            <div
+                id="teamStage"
+                class="team-stage">
+
+                <div class="team-container">
+
+
+                    <!-- LEFT SIDE -->
+
+                    <div class="team-info">
+
+                        <p class="team-eyebrow">
+                            OUR TEAM
+                        </p>
+
+                        <h2>
+                            Meet the<br>
+                            Team.
+                        </h2>
+
+                        <div class="member-details">
+
+                            <h3 id="memberName">
+                                Alex Morgan
+                            </h3>
+
+                            <p id="memberDivision">
+                                Marketing
+                            </p>
+
+                            <p id="memberDescription">
+                                Building meaningful connections
+                                between our work and the people
+                                we serve.
+                            </p>
+
+                        </div>
+
+                        <div class="team-counter">
+
+                            <span id="memberCurrent">
+                                01
+                            </span>
+
+                            <span class="counter-line">
+                                /
+                            </span>
+
+                            <span id="memberTotal">
+                                08
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RIGHT SIDE -->
+
+                    <div class="team-visual">
+
+                        <div
+                            id="teamViewer"
+                            class="team-viewer">
+                        </div>
+
+
+                        <!-- PREVIOUS -->
+
+                        <button
+                            id="prevButton"
+                            class="team-button prev-button"
+                            type="button">
+
+                            <span>
+                                Previous
+                            </span>
+
+                        </button>
+
+
+                        <!-- NEXT -->
+
+                        <button
+                            id="nextButton"
+                            class="team-button next-button"
+                            type="button">
+
+                            <span>
+                                Next
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

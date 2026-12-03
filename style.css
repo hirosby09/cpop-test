@@ -1,0 +1,955 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #000;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+
+/* ==================================================
+   SCROLL STRUCTURE
+================================================== */
+
+.scroll-container {
+    /*
+     * Extra space is needed for the new team section.
+     */
+    height: 900vh;
+}
+
+.scene {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #000;
+}
+
+
+/* ==================================================
+   GENERIC STAGE
+================================================== */
+
+.stage {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   INTRO
+================================================== */
+
+.intro-stage {
+    z-index: 20;
+
+    background: #000;
+}
+
+.intro-stage video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/*
+ * No fade.
+ * The intro disappears immediately after ending.
+ */
+
+.intro-stage.finished {
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   SCROLL VIDEO
+================================================== */
+
+.scroll-video-stage {
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    opacity: 1;
+
+    pointer-events: none;
+}
+
+.scroll-video-stage video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* ==================================================
+   REEL
+================================================== */
+
+.reel-stage {
+    z-index: 12;
+
+    pointer-events: none;
+
+    transform: translateY(100%);
+}
+
+.reel-wrapper {
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 55vw;
+
+    aspect-ratio: 16 / 9;
+
+    transform: translateX(-50%);
+
+    overflow: hidden;
+
+    will-change: width, height, transform;
+}
+
+.reel-wrapper video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* ==================================================
+   DARK OVERLAY
+================================================== */
+
+.dark-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 13;
+
+    background: #000;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   STORY TEXT
+================================================== */
+
+.story-text {
+    position: absolute;
+
+    left: 50%;
+    top: 10%;
+
+    z-index: 14;
+
+    width: min(800px, 80vw);
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, 120%);
+
+    pointer-events: none;
+
+    will-change:
+        transform,
+        opacity;
+
+    /* padding-bottom: 50%; */
+}
+
+.story-text .eyebrow {
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+
+    opacity: 0.7;
+}
+
+.story-text h1 {
+    font-size:
+        clamp(
+            50px,
+            8vw,
+            100px
+        );
+
+    line-height: 0.9;
+
+    letter-spacing: 0px;
+
+    font-weight: 500;
+
+    margin-bottom: 30px;
+}
+
+.story-text .description {
+    max-width: 450px;
+
+    margin: 0 auto;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* ==================================================
+   INTERACTIVE CIRCLES SCREEN
+================================================== */
+
+.interactive-stage {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 20;
+
+    background: transparent;
+
+    color: #fff;
+
+    /*
+     * Starts completely below the viewport.
+     */
+    transform: translateY(100%);
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    will-change:
+        transform;
+}
+
+
+/*
+ * Circle container.
+ */
+
+.circle-field {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+
+/*
+ * Individual circles.
+ */
+
+.circle-copy {
+    position: absolute;
+
+    display: block;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    /*
+     * JavaScript controls the transform
+     * for the parallax effect.
+     */
+    will-change: transform;
+}
+
+
+/*
+ * Interactive text.
+ */
+
+.interactive-content {
+    position: absolute;
+
+    left: 50%;
+    top: 47%;
+
+    width: min(700px, 80%);
+
+    text-align: center;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    /*
+     * It starts below its normal position.
+     * JavaScript moves it upward during entry.
+     */
+    transform:
+        translate(-50%, 100%);
+
+    opacity: 0;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+.interactive-content h3 {
+    font-size:
+        clamp(
+            40px,
+            8vw,
+            70px
+        );
+
+    line-height: 0.9;
+
+    letter-spacing: 0px;
+
+    font-weight: 520;
+
+    margin-bottom: 20px;
+}
+
+.interactive-content h2 {
+    font-size:
+        clamp(
+            50px,
+            8vw,
+            90px
+        );
+
+    line-height: 0.9;
+
+    letter-spacing: 0px;
+
+    font-weight: 650;
+
+    margin-bottom: 25px;
+}
+
+
+/* ==================================================
+   TEAM STAGE
+================================================== */
+
+.team-stage {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 25;
+
+    background: #111;
+
+    color: white;
+
+    transform: translateY(100%);
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    will-change: transform;
+}
+
+
+/*
+ * Main two-column layout.
+ *
+ * Left:
+ *   details
+ *
+ * Right:
+ *   spiral image viewer
+ */
+
+.team-container {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* ==================================================
+   TEAM LEFT SIDE
+================================================== */
+
+.team-info {
+    width: 42%;
+
+    padding-left: 9vw;
+    padding-right: 3vw;
+
+    z-index: 10;
+}
+
+.team-eyebrow {
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    margin-bottom: 20px;
+}
+
+.team-info h2 {
+    font-size: clamp(60px, 8vw, 120px);
+
+    line-height: 0.88;
+
+    letter-spacing: -6px;
+
+    font-weight: 500;
+
+    margin-bottom: 55px;
+}
+
+.member-details {
+    max-width: 430px;
+}
+
+.member-details h3 {
+    font-size: 28px;
+
+    font-weight: 400;
+
+    margin-bottom: 8px;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+.member-details p {
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+#memberDivision {
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    margin-bottom: 25px;
+}
+
+#memberDescription {
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.team-counter {
+    margin-top: 50px;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.counter-line {
+    margin: 0 8px;
+
+    opacity: 0.4;
+}
+
+
+/* ==================================================
+   TEAM RIGHT SIDE
+================================================== */
+
+.team-visual {
+    position: relative;
+
+    width: 58%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+/* ==================================================
+   CARD VIEWER
+================================================== */
+
+.team-viewer {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 220px;
+    height: 275px;
+
+    transform:
+        translate(-50%, -50%);
+
+    perspective: 1200px;
+}
+
+
+/*
+ * Individual team cards are positioned absolutely
+ * around the center.
+ */
+
+.team-card {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 220px;
+    height: 275px;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 500ms ease,
+        filter 500ms ease;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+.team-card img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* ==================================================
+   CARD POSITIONS
+================================================== */
+
+/*
+ * Current:
+ * large and centered
+ */
+
+.team-card.current {
+    transform:
+        translate(-50%, -50%)
+        rotateY(0deg)
+        scale(1);
+
+    opacity: 1;
+
+    z-index: 10;
+
+    filter: none;
+}
+
+
+/*
+ * Previous #1
+ */
+
+.team-card.prev-1 {
+    transform:
+        translate(
+            calc(-50% - 240px),
+            calc(-50% - 105px)
+        )
+        rotateY(-35deg)
+        scale(0.88);
+
+    opacity: 0.8;
+
+    z-index: 8;
+
+    filter: brightness(0.8);
+}
+
+
+/*
+ * Previous #2
+ */
+
+.team-card.prev-2 {
+    transform:
+        translate(
+            calc(-50% - 350px),
+            calc(-50% - 180px)
+        )
+        rotateY(-55deg)
+        scale(0.72);
+
+    opacity: 0.4;
+
+    z-index: 6;
+
+    filter: brightness(0.55);
+}
+
+
+/*
+ * Next #1
+ */
+
+.team-card.next-1 {
+    transform:
+        translate(
+            calc(-50% + 240px),
+            calc(-50% + 105px)
+        )
+        rotateY(35deg)
+        scale(0.88);
+
+    opacity: 0.8;
+
+    z-index: 8;
+
+    filter: brightness(0.8);
+}
+
+
+/*
+ * Next #2
+ */
+
+.team-card.next-2 {
+    transform:
+        translate(
+            calc(-50% + 350px),
+            calc(-50% + 180px)
+        )
+        rotateY(55deg)
+        scale(0.72);
+
+    opacity: 0.4;
+
+    z-index: 6;
+
+    filter: brightness(0.55);
+}
+
+
+/*
+ * Cards further away are hidden.
+ */
+
+.team-card.hidden {
+    transform:
+        translate(-50%, -50%)
+        scale(0.4);
+
+    opacity: 0;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   TEAM BUTTONS
+================================================== */
+
+.team-button {
+    position: absolute;
+
+    z-index: 20;
+
+    border: 0;
+
+    background: none;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    padding: 15px;
+
+    opacity: 0.65;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+}
+
+.team-button:hover {
+    opacity: 1;
+}
+
+.prev-button {
+    left: 7%;
+
+    top: 18%;
+}
+
+.next-button {
+    right: 7%;
+
+    bottom: 18%;
+}
+
+
+/*
+ * Small arrow-like indicator.
+ */
+
+.prev-button::before {
+    content: "↖";
+
+    display: block;
+
+    font-size: 22px;
+
+    margin-bottom: 8px;
+}
+
+.next-button::after {
+    content: "↘";
+
+    display: block;
+
+    font-size: 22px;
+
+    margin-top: 8px;
+}
+
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 900px) {
+
+    .team-container {
+        display: block;
+
+        overflow: hidden;
+    }
+
+    .team-info {
+        position: absolute;
+
+        left: 0;
+        top: 0;
+
+        width: 100%;
+
+        padding:
+            7vh 7vw 0;
+
+        z-index: 15;
+    }
+
+    .team-info h2 {
+        font-size: 60px;
+
+        margin-bottom: 25px;
+    }
+
+    .member-details {
+        display: none;
+    }
+
+    .team-counter {
+        margin-top: 0;
+    }
+
+    .team-visual {
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        left: 0;
+        top: 0;
+    }
+
+    .team-viewer {
+        top: 58%;
+    }
+
+    .prev-button {
+        left: 7%;
+
+        top: 40%;
+    }
+
+    .next-button {
+        right: 7%;
+
+        bottom: 12%;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .scroll-container {
+        height: 900vh;
+    }
+
+    .story-text {
+        left: 7%;
+        right: 7%;
+        bottom: 8%;
+    }
+
+    .story-text h1 {
+        font-size: 55px;
+
+        letter-spacing: -3px;
+    }
+
+    .reel-wrapper {
+        width: 90vw;
+    }
+
+    .interactive-content h2 {
+        font-size: 55px;
+
+        letter-spacing: -3px;
+    }
+
+    .team-info h2 {
+        font-size: 50px;
+
+        letter-spacing: -3px;
+    }
+
+    .team-viewer {
+        width: 180px;
+        height: 225px;
+    }
+
+    .team-card {
+        width: 180px;
+        height: 225px;
+    }
+
+    .team-card.prev-1 {
+        transform:
+            translate(
+                calc(-50% - 185px),
+                calc(-50% - 75px)
+            )
+            rotateY(-35deg)
+            scale(0.8);
+    }
+
+    .team-card.prev-2 {
+        transform:
+            translate(
+                calc(-50% - 300px),
+                calc(-50% - 130px)
+            )
+            rotateY(-55deg)
+            scale(0.65);
+    }
+
+    .team-card.next-1 {
+        transform:
+            translate(
+                calc(-50% + 185px),
+                calc(-50% + 75px)
+            )
+            rotateY(35deg)
+            scale(0.8);
+    }
+
+    .team-card.next-2 {
+        transform:
+            translate(
+                calc(-50% + 300px),
+                calc(-50% + 130px)
+            )
+            rotateY(55deg)
+            scale(0.65);
+    }
+}
