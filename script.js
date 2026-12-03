@@ -363,13 +363,11 @@ function updateCircleParallax(progress) {
 ================================================== */
 
 function lockScroll() {
-    document.body.style.overflow =
-        "hidden";
+    document.body.style.overflow = "hidden";
 }
 
 function unlockScroll() {
-    document.body.style.overflow =
-        "";
+    document.body.style.overflow = "";
 }
 
 lockScroll();
