@@ -73,7 +73,7 @@ html::-webkit-scrollbar {
     background: #000;
 }
 
-.intro-stage video {
+.intro-stage img, .intro-stage video {
     width: 100%;
     height: 100%;
 
@@ -112,7 +112,7 @@ html::-webkit-scrollbar {
     pointer-events: none;
 }
 
-.scroll-video-stage video {
+.scroll-video-stage img, .scroll-video-stage video {
     width: 100%;
     height: 100%;
 
@@ -127,11 +127,11 @@ html::-webkit-scrollbar {
 ================================================== */
 
 .reel-stage {
-    z-index: 12;
+    z-index: 9;
 
     pointer-events: none;
 
-    transform: translateY(100%);
+    /* transform: translateY(100%); */
 }
 
 .reel-wrapper {

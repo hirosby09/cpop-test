@@ -377,30 +377,14 @@ lockScroll();
    INTRO
 ================================================== */
 
-introVideo
-    .play()
-    .catch(error => {
-        console.warn("Intro autoplay was blocked:", error);
-    });
+const INTRO_DURATION = 1000; // milliseconds
 
-
-introVideo.addEventListener("ended", () => {
-
-        introFinished = true;
-
-        /*
-         * No fade.
-         * The intro simply disappears.
-         */
-
-        introStage.classList.add("finished");
-
-        unlockScroll();
-
-        updateScene();
-
-    }
-);
+setTimeout(() => {
+    introFinished = true;
+    introStage.classList.add("finished");
+    unlockScroll();
+    updateScene();
+}, INTRO_DURATION);
 
 
 /* ==================================================
@@ -631,19 +615,36 @@ function updateScene() {
             1
         );
 
+    const easeScrollVideoProgress = easeProgress(scrollVideoProgress);
 
-    /*
-     * No fade.
-     * It is immediately visible after intro.
-     */
+    const scale = mapRange(
+        easeScrollVideoProgress,
+        0,
+        1,
+        1,
+        2.64
+    );
 
-    scrollVideoStage.style.opacity =1;
+    scrollVideo.style.transform = `scale(${scale}) translateY(${easeScrollVideoProgress*8.5}%)`;
 
+    if (scrollVideoProgress >= 0.9) {
 
-    if (scrollVideo.readyState >= 2 && Number.isFinite(scrollVideo.duration)) {
+        const scrollVideoOpacity =
+            clamp(
+                mapRange(
+                    easeScrollVideoProgress,
+                    0.90,
+                    1,
+                    1,
+                    0
+                ),
+                0,
+                1
+            );
 
-        scrollVideo.currentTime =scrollVideo.duration *scrollVideoProgress;
-
+        scrollVideo.style.opacity = scrollVideoOpacity;
+    } else {
+        scrollVideo.style.opacity = 1;
     }
 
 
@@ -660,22 +661,24 @@ function updateScene() {
         clamp(
             mapRange(
                 progress,
-                0.25,
-                0.50,
+                0,
+                0.27,
                 0,
                 1
             ),
             0,
             1
         );
+    
+    const easeReelProgress = easeProgress(reelProgress);
 
 
     const reelY =
         mapRange(
-            reelProgress,
+            easeReelProgress,
             0,
             1,
-            100,
+            -10,
             0
         );
 
@@ -685,10 +688,10 @@ function updateScene() {
 
     const reelWidth =
         mapRange(
-            reelProgress,
+            easeReelProgress,
             0,
             1,
-            55,
+            70,
             100
         );
 
@@ -721,7 +724,7 @@ function updateScene() {
      ==================================================
     */
 
-    const shouldShowReel = progress >= 0.4 && progress < 0.75;
+    const shouldShowReel = progress >= 0 && progress < 0.8;
 
     if (shouldShowReel && !reelVisible) {
 
