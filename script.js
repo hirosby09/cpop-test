@@ -326,8 +326,8 @@ function updateCircleParallax(progress) {
         clamp(
             mapRange(
                 progress,
-                0.78,
-                0.90,
+                0.6,
+                0.80,
                 0,
                 1
             ),
@@ -422,7 +422,7 @@ function mapRange(value, inputMin, inputMax, outputMin, outputMax) {
 
 function getProgress() {
 
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight - 1200;
 
     if (maxScroll <= 0) {
         return 0;
@@ -615,7 +615,7 @@ function updateScene() {
      STAGE 2
      SCROLL VIDEO
 
-     0 → 30%
+     0 → 25%
      ==================================================
     */
 
@@ -645,7 +645,7 @@ function updateScene() {
             mapRange(
                 progress,
                 0,
-                0.3,
+                0.25,
                 0,
                 1
             ),
@@ -720,7 +720,7 @@ function updateScene() {
      ==================================================
     */
 
-    const shouldShowReel = progress >= 0 && progress < 0.8;
+    const shouldShowReel = progress >= 0 && progress < 0.75;
 
     if (shouldShowReel && !reelVisible) {
 
@@ -756,7 +756,7 @@ function updateScene() {
      STAGE 4
      DARK OVERLAY
 
-     50 → 65%
+     25 → 50%
      ==================================================
     */
 
@@ -764,8 +764,8 @@ function updateScene() {
         clamp(
             mapRange(
                 progress,
+                0.25,
                 0.5,
-                0.6,
                 0,
                 1
             ),
@@ -781,10 +781,10 @@ function updateScene() {
     ==================================================
     STORY TEXT
 
-    55 → 65%
+    25 → 50%
     Text enters from below and reaches center.
 
-    70 → 80%
+    50 → 75%
     Text continues upward and leaves the screen.
     ==================================================
     */
@@ -793,8 +793,8 @@ function updateScene() {
         clamp(
             mapRange(
                 progress,
-                0.55,
-                0.65,
+                0.25,
+                0.5,
                 0,
                 1
             ),
@@ -806,12 +806,12 @@ function updateScene() {
     let textY;
 
 
-    if (progress < 0.65) {
+    if (progress < 0.5) {
 
         /*
         * ENTERING
         *
-        * 120% below → 0%
+        * 180% below → 0%
         */
 
         textY =
@@ -819,7 +819,7 @@ function updateScene() {
                 textProgress,
                 0,
                 1,
-                240,
+                180,
                 0
             );
 
@@ -832,14 +832,14 @@ function updateScene() {
         /*
         * LEAVING
         *
-        * 0% → -120%
+        * 0% → -180%
         */
 
         const exitProgress =
             clamp(
                 mapRange(
                     progress,
-                    0.65,
+                    0.5,
                     0.75,
                     0,
                     1
@@ -854,7 +854,7 @@ function updateScene() {
                 0,
                 1,
                 0,
-                -130
+                -180
             );
 
         /*
@@ -862,22 +862,21 @@ function updateScene() {
         * then fade it out near the end.
         */
 
-        // storyText.style.opacity =
-        //     1 - exitProgress;
+        storyText.style.opacity = 1 - exitProgress;
 
         darkOverlay.style.opacity = 0.3 + (exitProgress * 0.7)
 
     }
 
 
-    storyText.style.transform = `translate(-50%, ${textY}%)`;
+    storyText.style.transform = `translate(-50%, ${textY+60}%)`;
 
 
     /*
     ==================================================
     INTERACTIVE SCREEN
 
-    80 → 90%
+    50% → 75%
 
     The entire interactive screen enters
     from the bottom.
@@ -888,8 +887,8 @@ function updateScene() {
         clamp(
             mapRange(
                 progress,
-                0.7,
-                0.90,
+                0.5,
+                0.75,
                 0,
                 1
             ),
@@ -910,16 +909,13 @@ function updateScene() {
         );
 
 
-    interactiveStage.style.transform =
-        `translateY(${interactiveY}%)`;
+    interactiveStage.style.transform = `translateY(${interactiveY}%)`;
 
 
-    updateCircleParallax(
-        progress
-    );
+    updateCircleParallax(progress);
 
 
-    if (interactiveProgress > 0.5) {
+    if (easeInteractiveProgress > 0.5) {
 
         interactiveStage.style.pointerEvents ="auto";
 
@@ -931,7 +927,7 @@ function updateScene() {
 
     const textParallaxY =
         mapRange(
-            interactiveProgress,
+            easeInteractiveProgress,
             0,
             1,
             40,
@@ -940,13 +936,14 @@ function updateScene() {
 
     interactiveContent.style.transform = `translate(-50%, calc(-50% + ${textParallaxY}px))`;
 
-    interactiveContent.style.opacity = interactiveProgress;
+    interactiveContent.style.opacity = easeInteractiveProgress;
+
 
     /*
     ==================================================
     TEAM SPIRAL
 
-    90 → 100%
+    75% → 100%
     ==================================================
     */
 
@@ -954,8 +951,8 @@ function updateScene() {
         clamp(
             mapRange(
                 progress,
-                0.90,
-                1.0,
+                0.8,
+                1,
                 0,
                 1
             ),
@@ -963,18 +960,31 @@ function updateScene() {
             1
         );
 
+    const easeTeamProgress = easeProgress(teamProgress);
+
 
     const teamY =
         mapRange(
-            teamProgress,
+            easeTeamProgress,
             0,
             1,
             100,
             0
         );
 
+    /* Move interactive screen upward as team enters */
+    const interactiveExitY = mapRange(
+        easeTeamProgress,
+        0,
+        1,
+        0,
+        -100
+    );
+
 
     teamStage.style.transform = `translateY(${teamY}%)`;
+
+    interactiveStage.style.transform = `translateY(${interactiveY + interactiveExitY}%)`;
 
 
     if (teamProgress > 0.8) {
@@ -1036,92 +1046,3 @@ createCircleField();
 createTeamCards();
 
 updateScene();
-
-
-/* ==================================================
-   CIRCLE CURSOR INTERACTION
-================================================== */
-
-// interactiveStage.addEventListener(
-//     "pointermove",
-//     event => {
-
-//         const rect =
-//             interactiveStage
-//                 .getBoundingClientRect();
-
-
-//         const x =
-//             event.clientX -
-//             (
-//                 rect.left +
-//                 rect.width / 2
-//             );
-
-
-//         const y =
-//             event.clientY -
-//             (
-//                 rect.top +
-//                 rect.height / 2
-//             );
-
-
-//         const distance =
-//             Math.sqrt(
-//                 x * x +
-//                 y * y
-//             );
-
-
-//         const maxMovement =
-//             45;
-
-
-//         const strength =
-//             clamp(
-//                 distance / 400,
-//                 0,
-//                 1
-//             );
-
-
-//         const moveX =
-//             -(x /
-//                 Math.max(
-//                     distance,
-//                     1
-//                 )) *
-//             maxMovement *
-//             strength;
-
-
-//         const moveY =
-//             -(y /
-//                 Math.max(
-//                     distance,
-//                     1
-//                 )) *
-//             maxMovement *
-//             strength;
-
-
-//         circleImage.style.transform =
-//             `translate(
-//                 ${moveX}px,
-//                 ${moveY}px
-//             )`;
-
-//     }
-// );
-
-
-// interactiveStage.addEventListener(
-//     "pointerleave",
-//     () => {
-
-//         circleImage.style.transform =
-//             "translate(0, 0)";
-
-//     }
-// );
