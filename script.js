@@ -2,9 +2,9 @@ const introVideo = document.getElementById("introVideo");
 
 const introStage = document.getElementById("introStage");
 
-const scrollVideo = document.getElementById("scrollVideo");
+const laptopImage = document.getElementById("laptopImage");
 
-const scrollVideoStage = document.getElementById("scrollVideoStage");
+const laptopImageStage = document.getElementById("laptopImageStage");
 
 const reelVideo = document.getElementById("reelVideo");
 
@@ -602,7 +602,7 @@ function updateScene() {
      ==================================================
     */
 
-    const scrollVideoProgress =
+    const laptopImageProgress =
         clamp(
             mapRange(
                 progress,
@@ -615,24 +615,24 @@ function updateScene() {
             1
         );
 
-    const easeScrollVideoProgress = easeProgress(scrollVideoProgress);
+    const easelaptopImageProgress = easeProgress(laptopImageProgress);
 
     const scale = mapRange(
-        easeScrollVideoProgress,
+        easelaptopImageProgress,
         0,
         1,
         1,
         2.64
     );
 
-    scrollVideo.style.transform = `scale(${scale}) translateY(${easeScrollVideoProgress*8.5}%)`;
+    laptopImage.style.transform = `scale(${scale}) translateY(${easelaptopImageProgress*8.5}%)`;
 
-    if (scrollVideoProgress >= 0.9) {
+    if (laptopImageProgress >= 0.9) {
 
-        const scrollVideoOpacity =
+        const laptopImageOpacity =
             clamp(
                 mapRange(
-                    easeScrollVideoProgress,
+                    easelaptopImageProgress,
                     0.90,
                     1,
                     1,
@@ -642,9 +642,9 @@ function updateScene() {
                 1
             );
 
-        scrollVideo.style.opacity = scrollVideoOpacity;
+        laptopImage.style.opacity = laptopImageOpacity;
     } else {
-        scrollVideo.style.opacity = 1;
+        laptopImage.style.opacity = 1;
     }
 
 
