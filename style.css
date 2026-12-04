@@ -40,10 +40,11 @@ html::-webkit-scrollbar {
 
     width: 100%;
     height: 100vh;
+    height: 100dvh;
 
     overflow: hidden;
 
-    background: #000;
+    background: #fff;
 }
 
 
@@ -59,6 +60,8 @@ html::-webkit-scrollbar {
     width: 100%;
     height: 100%;
 
+    overflow: hidden;
+
     pointer-events: none;
 }
 
@@ -70,7 +73,7 @@ html::-webkit-scrollbar {
 .intro-stage {
     z-index: 20;
 
-    background: #000;
+    background: #fff;
 }
 
 .intro-stage img, .intro-stage video {
@@ -79,7 +82,7 @@ html::-webkit-scrollbar {
 
     display: block;
 
-    object-fit: cover;
+    object-fit: contain;
 }
 
 
@@ -102,23 +105,30 @@ html::-webkit-scrollbar {
 .laptop-image-stage {
     z-index: 10;
 
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
+    background: transparent;
 
     opacity: 1;
 
     pointer-events: none;
 }
 
-.laptop-image-stage img, .laptop-image-stage video {
-    width: 100%;
-    height: 100%;
+.laptop-image-stage img {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: min(100%, calc(100vh * 16 / 9));
+    width: min(100%, calc(100dvh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
 
     display: block;
 
-    object-fit: cover;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+
+    will-change: transform, opacity;
 }
 
 
@@ -130,23 +140,19 @@ html::-webkit-scrollbar {
     z-index: 9;
 
     pointer-events: none;
-
-    /* transform: translateY(100%); */
 }
 
 .reel-wrapper {
     position: absolute;
 
     left: 50%;
-    bottom: 0;
+    top: 50%;
 
-    width: 55vw;
-
-    aspect-ratio: 16 / 9;
-
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
 
     overflow: hidden;
+
+    background: #000;
 
     will-change: width, height, transform;
 }
@@ -881,25 +887,20 @@ html::-webkit-scrollbar {
     }
 
     .story-text {
-        left: 7%;
-        right: 7%;
-        bottom: 8%;
+        width: min(800px, 86vw);
+        top: 20%;
     }
 
     .story-text h1 {
-        font-size: 55px;
+        font-size: clamp(36px, 11vw, 55px);
 
-        letter-spacing: -3px;
-    }
-
-    .reel-wrapper {
-        width: 90vw;
+        letter-spacing: -2px;
     }
 
     .interactive-content h2 {
-        font-size: 55px;
+        font-size: clamp(36px, 11vw, 55px);
 
-        letter-spacing: -3px;
+        letter-spacing: -2px;
     }
 
     .team-info h2 {

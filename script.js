@@ -1,3 +1,5 @@
+const scene = document.querySelector(".scene");
+
 const introVideo = document.getElementById("introVideo");
 
 const introStage = document.getElementById("introStage");
@@ -59,6 +61,18 @@ let reelVisible = false;
 ================================================== */
 
 const PI = 3.141592653589
+
+const LAPTOP_IMG_WIDTH = 1920;
+const LAPTOP_IMG_HEIGHT = 1080;
+
+/*
+ * Transparent screen cutout bounds in assets/laptop-blank.webp (1920x1080):
+ * x = [595, 1325), y = [250, 716)
+ */
+const SCREEN_WIDTH_RATIO = 730 / LAPTOP_IMG_WIDTH;
+const SCREEN_HEIGHT_RATIO = 466 / LAPTOP_IMG_HEIGHT;
+const SCREEN_CENTER_X_RATIO = 960 / LAPTOP_IMG_WIDTH;
+const SCREEN_CENTER_Y_RATIO = 483 / LAPTOP_IMG_HEIGHT;
 
 
 /* ==================================================
@@ -244,6 +258,9 @@ function createCircleField() {
 
     circleField.innerHTML = "";
 
+    const vw = scene.clientWidth || window.innerWidth;
+    const sizeScale = clamp(vw / 900, 0.45, 1);
+
     circleLayout.forEach(
         (circle, index) => {
 
@@ -260,7 +277,7 @@ function createCircleField() {
 
             image.style.top = `${circle.y}%`;
 
-            image.style.width = `${circle.size}px`;
+            image.style.width = `${circle.size * sizeScale}px`;
 
 
             /*
@@ -602,6 +619,27 @@ function updateScene() {
      ==================================================
     */
 
+    const vw = scene.clientWidth || window.innerWidth;
+    const vh = scene.clientHeight || window.innerHeight;
+
+    // Fit the 1920x1080 laptop image cleanly inside the viewport (matching object-fit: contain).
+    const fitScale = Math.min(vw / LAPTOP_IMG_WIDTH, vh / LAPTOP_IMG_HEIGHT);
+    const baseWidth = LAPTOP_IMG_WIDTH * fitScale;
+    const baseHeight = LAPTOP_IMG_HEIGHT * fitScale;
+
+    laptopImage.style.width = `${baseWidth}px`;
+    laptopImage.style.height = `${baseHeight}px`;
+
+    // Transparent screen cutout metrics inside the fitted image.
+    const screenBaseWidth = baseWidth * SCREEN_WIDTH_RATIO;
+    const screenBaseHeight = baseHeight * SCREEN_HEIGHT_RATIO;
+    const screenOffsetX0 = (SCREEN_CENTER_X_RATIO - 0.5) * baseWidth;
+    const screenOffsetY0 = (SCREEN_CENTER_Y_RATIO - 0.5) * baseHeight;
+
+    // Scale needed for the transparent screen cutout to completely cover the viewport.
+    const coverScale = Math.max(vw / screenBaseWidth, vh / screenBaseHeight);
+    const maxZoomScale = coverScale * 1.06;
+
     const laptopImageProgress =
         clamp(
             mapRange(
@@ -622,17 +660,25 @@ function updateScene() {
         0,
         1,
         1,
-        2.64
+        maxZoomScale
     );
 
-    laptopImage.style.transform = `scale(${scale}) translateY(${easelaptopImageProgress*8.5}%)`;
+    // Smoothly bring the transparent screen center to the center of the viewport.
+    const targetCenterX = (1 - easelaptopImageProgress) * screenOffsetX0;
+    const targetCenterY = (1 - easelaptopImageProgress) * screenOffsetY0;
+
+    const laptopTranslateX = targetCenterX - scale * screenOffsetX0;
+    const laptopTranslateY = targetCenterY - scale * screenOffsetY0;
+
+    laptopImage.style.transform =
+        `translate(-50%, -50%) translate(${laptopTranslateX}px, ${laptopTranslateY}px) scale(${scale})`;
 
     if (laptopImageProgress >= 0.9) {
 
         const laptopImageOpacity =
             clamp(
                 mapRange(
-                    easelaptopImageProgress,
+                    laptopImageProgress,
                     0.90,
                     1,
                     1,
@@ -653,69 +699,19 @@ function updateScene() {
      STAGE 3
      REEL
 
-     25 → 50%
+     Synced directly to the transparent laptop screen
+     cutout so it never leaks into the white surround.
      ==================================================
     */
 
-    const reelProgress =
-        clamp(
-            mapRange(
-                progress,
-                0,
-                0.27,
-                0,
-                1
-            ),
-            0,
-            1
-        );
-    
-    const easeReelProgress = easeProgress(reelProgress);
+    const bleed = Math.min(16 * fitScale * scale, Math.max(2, 4 * fitScale * scale));
+    const reelWidth = screenBaseWidth * scale + bleed;
+    const reelHeight = screenBaseHeight * scale + bleed;
 
-
-    const reelY =
-        mapRange(
-            easeReelProgress,
-            0,
-            1,
-            -10,
-            0
-        );
-
-
-    reelStage.style.transform = `translateY(${reelY}%)`;
-
-
-    const reelWidth =
-        mapRange(
-            easeReelProgress,
-            0,
-            1,
-            70,
-            100
-        );
-
-
-    reelWrapper.style.width =`${reelWidth}vw`;
-
-
-    if (reelProgress >= 1) {
-
-        reelWrapper.style.width = "100vw";
-
-        reelWrapper.style.height = "100vh";
-
-        reelWrapper.style.aspectRatio = "auto";
-
-    }
-
-    else {
-
-        reelWrapper.style.height = "auto";
-
-        reelWrapper.style.aspectRatio = "16 / 9";
-
-    }
+    reelWrapper.style.width = `${reelWidth}px`;
+    reelWrapper.style.height = `${reelHeight}px`;
+    reelWrapper.style.transform =
+        `translate(calc(-50% + ${targetCenterX}px), calc(-50% + ${targetCenterY}px))`;
 
 
     /*
@@ -1013,6 +1009,21 @@ window.addEventListener("scroll",() => {
 },
 {
     passive: true
+});
+
+
+window.addEventListener("resize", () => {
+
+    createCircleField();
+
+    if (!ticking) {
+
+        requestAnimationFrame(updateScene);
+
+        ticking = true;
+
+    }
+
 });
 
 
